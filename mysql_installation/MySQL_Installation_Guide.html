@@ -1,8 +1,450 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MySQL 安裝快速指南</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#203047;font:16px/1.85 'Microsoft JhengHei',system-ui,sans-serif}main{max-width:880px;margin:auto;padding:24px}header{background:#12334e;color:white;border-radius:18px;padding:32px}h1{font-size:32px;line-height:1.3;margin:8px 0}h2{font-size:23px;margin:0 0 14px;color:#12334e}h3{font-size:17px;margin-bottom:4px}section{background:white;border:1px solid #dce5ed;border-radius:14px;padding:24px;margin:18px 0}a{color:#086a9e}header a{color:white}.tag{font-size:13px;letter-spacing:2px;color:#b7d8ed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{border:1px solid #dce5ed;border-radius:10px;padding:16px}.version{font-size:24px;font-weight:bold;color:#086a9e}.btn{display:inline-block;background:#086a9e;color:white;padding:8px 16px;border-radius:8px;text-decoration:none}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid #e1e8ee}th{background:#eff5f9}pre{background:#152b40;color:#e7f3ff;padding:16px;border-radius:8px;overflow:auto;line-height:1.6}button{cursor:pointer;border:1px solid #b7c9d8;border-radius:7px;padding:6px 12px;background:white;color:#12334e}.note{background:#fff5df;padding:12px;border-left:4px solid #c78b20}.flow{background:#eaf3fa;padding:14px;text-align:center;border-radius:8px;font-weight:bold}label{display:block;padding:5px 0}input{accent-color:#086a9e}footer{color:#536779;font-size:13px}nav{margin:16px 0;display:flex;flex-wrap:wrap;gap:14px}@media(max-width:600px){main{padding:12px}.grid{grid-template-columns:1fr}section,header{padding:18px}}@media print{body{background:white}section{break-inside:avoid}button,nav{display:none}}</style></head><body><main><header><div class="tag">WINDOWS 10 / 11 · 團隊開發環境</div><h1>MySQL 安裝快速指南</h1><p>只需安裝兩套工具，完成本機資料庫連線與 SQL 測試。</p><button onclick="window.print()">列印 / 存成 PDF</button></header><nav><a href="#download">下載工具</a><a href="#server">安裝 Server</a><a href="#service">啟動服務</a><a href="#workbench">安裝 Workbench</a><a href="#test">測試</a><a href="#check">完成確認</a></nav><section id="download"><h2>01｜需要安裝什麼？</h2><div class="grid"><div class="tile"><strong>MySQL Community Server</strong><div class="version">8.4.13 LTS</div><p>資料庫本體：負責儲存、查詢資料。</p><a class="btn" href="https://dev.mysql.com/downloads/mysql/8.4.html?os=3" target="_blank" rel="noopener">官方下載 Server</a></div><div class="tile"><strong>MySQL Workbench</strong><div class="version">26.7.0</div><p>操作介面：用來管理資料庫、執行 SQL。</p><a class="btn" href="https://dev.mysql.com/downloads/workbench/" target="_blank" rel="noopener">官方下載 Workbench</a></div></div><p class="flow">Workbench（操作介面） → Server（儲存資料）</p><p>兩者都需要安裝，版本號不必相同。以下以 Windows x64 本機開發為例。</p></section><section id="server"><h2>02｜先安裝 MySQL Server</h2><ol><li>開啟上方 Server 下載頁，確認選擇 <b>8.4.13 LTS</b>，而非 26.7.0 Server。</li><li>選 Microsoft Windows，下載 Windows (x86, 64-bit), MSI Installer。</li><li>若出現登入頁，選 No thanks, just start my download。</li><li>開啟 MSI，依畫面按 Next、Install，完成後開啟 MySQL Configurator。</li></ol><h3>MySQL Configurator 設定</h3><table><tr><th>項目</th><th>建議設定</th></tr><tr><td>Config Type</td><td>Development Computer</td></tr><tr><td>TCP/IP Port</td><td>3306</td></tr><tr><td>Open Windows Firewall port</td><td>本機使用不勾選</td></tr><tr><td>Root Password</td><td>自行設定強密碼並保存</td></tr><tr><td>Windows Service</td><td>啟用，名稱通常為 MySQL84</td></tr><tr><td>Start at System Startup</td><td><strong>取消勾選（不隨 Windows 開機自動啟動）</strong></td></tr><tr><td>Run Windows Service as</td><td>Standard System Account</td></tr><tr><td>Apply Configuration</td><td>按 Execute，確認全部成功，再 Finish</td></tr></table><p class="note">請記住自己設定的 root 密碼。不要將密碼傳給組員或上傳 GitHub。若已安裝 MySQL，先確認是否需要升級，不要直接移除既有資料。</p></section><section id="service"><h2>03｜手動啟動與停止 MySQL</h2><p class="note"><strong>重要：</strong>本機開發不需要讓 MySQL 隨電腦開機自動啟動。使用 Workbench 或後端程式前，請先確認 MySQL 服務已啟動。</p><h3>方法一：Windows 服務介面</h3><ol><li>按 Win + R，輸入 <code>services.msc</code>，按 Enter。</li><li>找到 MySQL84，按右鍵選擇「啟動」。</li><li>不使用資料庫時，可按右鍵選擇「停止」。</li></ol><h3>方法二：PowerShell（以系統管理員身分執行）</h3><p>啟動服務：</p><button onclick="copyCode(this)">複製指令</button><pre>net start MySQL84</pre><p>查看狀態（Running 代表已啟動）：</p><button onclick="copyCode(this)">複製指令</button><pre>Get-Service MySQL84</pre><p>停止服務：</p><button onclick="copyCode(this)">複製指令</button><pre>net stop MySQL84</pre><p>若安裝時使用其他服務名稱，請將 MySQL84 替換為實際名稱。</p></section><section id="workbench"><h2>04｜安裝 MySQL Workbench</h2><ol><li>開啟 Workbench 官方下載頁，選擇 26.7.0、Microsoft Windows 與 MSI Installer（如版本變更，請查官方 Archives）。</li><li>下載後開啟 MSI，依提示完成安裝。若提示缺少 Visual C++ 元件，依官方提示補裝。</li><li>從開始選單開啟 MySQL Workbench，在 MySQL Connections 旁點選「＋」。</li></ol><h3>建立本機連線</h3><table><tr><th>欄位</th><th>輸入內容</th></tr><tr><td>Connection Name</td><td>Local MySQL</td></tr><tr><td>Connection Method</td><td>Standard (TCP/IP)</td></tr><tr><td>Hostname</td><td>127.0.0.1</td></tr><tr><td>Port</td><td>3306</td></tr><tr><td>Username</td><td>root</td></tr><tr><td>Password</td><td>安裝 Server 時自行設定的密碼</td></tr></table><p>按 <b>Test Connection</b> → 輸入密碼 → 成功後按 OK → 雙擊連線進入 SQL Editor。</p></section><section id="test"><h2>05｜確認資料庫可以使用</h2><p>在 Workbench 的 SQL 編輯區貼上以下指令，按閃電圖示執行。</p><button onclick="copyCode(this)">複製 SQL</button><pre>SELECT VERSION();</pre><p>預期結果：顯示 Server 版本 8.4.13（可能附有版本後綴）。</p><h3>選做：建立測試資料庫</h3><button onclick="copyCode(this)">複製 SQL</button><pre>CREATE DATABASE IF NOT EXISTS mysql_install_test;
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MySQL 安裝快速指南</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6fa;
+        color: #203047;
+        font:
+          16px/1.85 "Microsoft JhengHei",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: auto;
+        padding: 24px;
+      }
+      header {
+        background: #12334e;
+        color: white;
+        border-radius: 18px;
+        padding: 32px;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.3;
+        margin: 8px 0;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 0 0 14px;
+        color: #12334e;
+      }
+      h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+      }
+      section {
+        background: white;
+        border: 1px solid #dce5ed;
+        border-radius: 14px;
+        padding: 24px;
+        margin: 18px 0;
+      }
+      a {
+        color: #086a9e;
+      }
+      header a {
+        color: white;
+      }
+      .tag {
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: #b7d8ed;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .tile {
+        border: 1px solid #dce5ed;
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .version {
+        font-size: 24px;
+        font-weight: bold;
+        color: #086a9e;
+      }
+      .btn {
+        display: inline-block;
+        background: #086a9e;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 9px;
+        border-bottom: 1px solid #e1e8ee;
+      }
+      th {
+        background: #eff5f9;
+      }
+      pre {
+        background: #152b40;
+        color: #e7f3ff;
+        padding: 16px;
+        border-radius: 8px;
+        overflow: auto;
+        line-height: 1.6;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid #b7c9d8;
+        border-radius: 7px;
+        padding: 6px 12px;
+        background: white;
+        color: #12334e;
+      }
+      .note {
+        background: #fff5df;
+        padding: 12px;
+        border-left: 4px solid #c78b20;
+      }
+      .flow {
+        background: #eaf3fa;
+        padding: 14px;
+        text-align: center;
+        border-radius: 8px;
+        font-weight: bold;
+      }
+      label {
+        display: block;
+        padding: 5px 0;
+      }
+      input {
+        accent-color: #086a9e;
+      }
+      footer {
+        color: #536779;
+        font-size: 13px;
+      }
+      nav {
+        margin: 16px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      @media (max-width: 600px) {
+        main {
+          padding: 12px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        section,
+        header {
+          padding: 18px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        section {
+          break-inside: avoid;
+        }
+        button,
+        nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="tag">WINDOWS 10 / 11 · 團隊開發環境</div>
+        <h1>MySQL 安裝快速指南</h1>
+        <p>只需安裝兩套工具，完成本機資料庫連線與 SQL 測試。</p>
+        <button onclick="window.print()">列印 / 存成 PDF</button>
+      </header>
+      <nav>
+        <a href="#download">下載工具</a><a href="#server">安裝 Server</a
+        ><a href="#service">啟動服務</a><a href="#workbench">安裝 Workbench</a
+        ><a href="#test">測試</a><a href="#check">完成確認</a>
+      </nav>
+      <section id="download">
+        <h2>01｜需要安裝什麼？</h2>
+        <div class="grid">
+          <div class="tile">
+            <strong>MySQL Community Server</strong>
+            <div class="version">8.4.13 LTS</div>
+            <p>資料庫本體：負責儲存、查詢資料。</p>
+            <a
+              class="btn"
+              href="https://dev.mysql.com/downloads/mysql/8.4.html?os=3"
+              target="_blank"
+              rel="noopener"
+              >官方下載 Server</a
+            >
+          </div>
+          <div class="tile">
+            <strong>MySQL Workbench</strong>
+            <div class="version">26.7.0</div>
+            <p>操作介面：用來管理資料庫、執行 SQL。</p>
+            <a
+              class="btn"
+              href="https://dev.mysql.com/downloads/workbench/"
+              target="_blank"
+              rel="noopener"
+              >官方下載 Workbench</a
+            >
+          </div>
+        </div>
+        <p class="flow">Workbench（操作介面） → Server（儲存資料）</p>
+        <p>兩者都需要安裝，版本號不必相同。以下以 Windows x64 本機開發為例。</p>
+      </section>
+      <section id="server">
+        <h2>02｜先安裝 MySQL Server</h2>
+        <ol>
+          <li>
+            開啟上方 Server 下載頁，確認選擇 <b>8.4.13 LTS</b>，而非 26.7.0
+            Server。
+          </li>
+          <li>
+            選 Microsoft Windows，下載 Windows (x86, 64-bit), MSI Installer。
+          </li>
+          <li>若出現登入頁，選 No thanks, just start my download。</li>
+          <li>
+            開啟 MSI，依畫面按 Next、Install，完成後開啟 MySQL Configurator。
+          </li>
+        </ol>
+        <h3>MySQL Configurator 設定</h3>
+        <table>
+          <tr>
+            <th>項目</th>
+            <th>建議設定</th>
+          </tr>
+          <tr>
+            <td>Config Type</td>
+            <td>Development Computer</td>
+          </tr>
+          <tr>
+            <td>TCP/IP Port</td>
+            <td>3306</td>
+          </tr>
+          <tr>
+            <td>Open Windows Firewall port</td>
+            <td>本機使用不勾選</td>
+          </tr>
+          <tr>
+            <td>Root Password</td>
+            <td>自行設定強密碼並保存</td>
+          </tr>
+          <tr>
+            <td>Windows Service</td>
+            <td>啟用，名稱通常為 MySQL84</td>
+          </tr>
+          <tr>
+            <td>Start at System Startup</td>
+            <td><strong>取消勾選（不隨 Windows 開機自動啟動）</strong></td>
+          </tr>
+          <tr>
+            <td>Run Windows Service as</td>
+            <td>Standard System Account</td>
+          </tr>
+          <tr>
+            <td>Apply Configuration</td>
+            <td>按 Execute，確認全部成功，再 Finish</td>
+          </tr>
+        </table>
+        <p class="note">
+          請記住自己設定的 root 密碼。不要將密碼傳給組員或上傳 GitHub。若已安裝
+          MySQL，先確認是否需要升級，不要直接移除既有資料。
+        </p>
+      </section>
+      <section id="service">
+        <h2>03｜手動啟動與停止 MySQL</h2>
+        <p class="note">
+          <strong>重要：</strong>本機開發不需要讓 MySQL 隨電腦開機自動啟動。使用
+          Workbench 或後端程式前，請先確認 MySQL 服務已啟動。
+        </p>
+        <h3>方法一：Windows 服務介面</h3>
+        <ol>
+          <li>按 Win + R，輸入 <code>services.msc</code>，按 Enter。</li>
+          <li>找到 MySQL84，按右鍵選擇「啟動」。</li>
+          <li>不使用資料庫時，可按右鍵選擇「停止」。</li>
+        </ol>
+        <h3>方法二：PowerShell（以系統管理員身分執行）</h3>
+        <p>啟動服務：</p>
+        <button onclick="copyCode(this)">複製指令</button>
+        <pre>net start MySQL84</pre>
+        <p>查看狀態（Running 代表已啟動）：</p>
+        <button onclick="copyCode(this)">複製指令</button>
+        <pre>Get-Service MySQL84</pre>
+        <p>停止服務：</p>
+        <button onclick="copyCode(this)">複製指令</button>
+        <pre>net stop MySQL84</pre>
+        <p>若安裝時使用其他服務名稱，請將 MySQL84 替換為實際名稱。</p>
+      </section>
+      <section id="workbench">
+        <h2>04｜安裝 MySQL Workbench</h2>
+        <ol>
+          <li>
+            開啟 Workbench 官方下載頁，選擇 26.7.0、Microsoft Windows 與 MSI
+            Installer（如版本變更，請查官方 Archives）。
+          </li>
+          <li>
+            下載後開啟 MSI，依提示完成安裝。若提示缺少 Visual C++
+            元件，依官方提示補裝。
+          </li>
+          <li>
+            從開始選單開啟 MySQL Workbench，在 MySQL Connections 旁點選「＋」。
+          </li>
+        </ol>
+        <h3>建立本機連線</h3>
+        <table>
+          <tr>
+            <th>欄位</th>
+            <th>輸入內容</th>
+          </tr>
+          <tr>
+            <td>Connection Name</td>
+            <td>Local MySQL</td>
+          </tr>
+          <tr>
+            <td>Connection Method</td>
+            <td>Standard (TCP/IP)</td>
+          </tr>
+          <tr>
+            <td>Hostname</td>
+            <td>127.0.0.1</td>
+          </tr>
+          <tr>
+            <td>Port</td>
+            <td>3306</td>
+          </tr>
+          <tr>
+            <td>Username</td>
+            <td>root</td>
+          </tr>
+          <tr>
+            <td>Password</td>
+            <td>安裝 Server 時自行設定的密碼</td>
+          </tr>
+        </table>
+        <p>
+          按 <b>Test Connection</b> → 輸入密碼 → 成功後按 OK → 雙擊連線進入 SQL
+          Editor。
+        </p>
+      </section>
+      <section id="test">
+        <h2>05｜確認資料庫可以使用</h2>
+        <p>在 Workbench 的 SQL 編輯區貼上以下指令，按閃電圖示執行。</p>
+        <button onclick="copyCode(this)">複製 SQL</button>
+        <pre>SELECT VERSION();</pre>
+        <p>預期結果：顯示 Server 版本 8.4.13（可能附有版本後綴）。</p>
+        <h3>選做：建立測試資料庫</h3>
+        <button onclick="copyCode(this)">複製 SQL</button>
+        <pre>
+CREATE DATABASE IF NOT EXISTS mysql_install_test;
 USE mysql_install_test;
 CREATE TABLE IF NOT EXISTS members (
   id INT PRIMARY KEY,
   name VARCHAR(50) NOT NULL
 );
 INSERT IGNORE INTO members VALUES (1, 'Test User');
-SELECT * FROM members;</pre><p>看到 id 為 1、name 為 Test User 即完成讀寫測試。這是獨立測試庫，不是正式專題資料庫。</p></section><section><h2>06｜連不上怎麼辦？</h2><table><tr><th>問題</th><th>處理方式</th></tr><tr><td>Cannot connect</td><td>確認 MySQL 服務已啟動及 Port 正確。</td></tr><tr><td>Access denied</td><td>確認 root 帳號和密碼。</td></tr><tr><td>3306 被占用</td><td>確認是否已有 MySQL 服務，勿任意關閉其他程式。</td></tr></table><p>PowerShell 查詢服務：</p><button onclick="copyCode(this)">複製指令</button><pre>Get-Service *mysql*</pre><p>狀態 Running 代表服務已啟動。若為 Stopped，可透過 Windows 服務管理介面啟動實際的 MySQL 服務。</p></section><section id="check"><h2>07｜安裝完成檢查表</h2><label><input type="checkbox"> Server 8.4.13 LTS 已安裝</label><label><input type="checkbox"> Workbench 26.7.0 已安裝</label><label><input type="checkbox"> 已取消開機自動啟動</label><label><input type="checkbox"> MySQL 服務為 Running</label><label><input type="checkbox"> Test Connection 成功</label><label><input type="checkbox"> SELECT VERSION() 執行成功</label><p id="progress">完成 0 / 6 項</p><p><b>以上完成即可。</b> 本階段不需安裝 Node.js 套件或設定專題資料庫帳號。</p></section><footer>團隊安裝指南 · 2026-12-04<br>參考：<a href="https://dev.mysql.com/doc/refman/8.4/en/windows-installation.html">MySQL 8.4 Windows 官方文件</a> · <a href="https://dev.mysql.com/downloads/">官方下載</a></footer></main><script>async function copyCode(b){let t=b.nextElementSibling.textContent;try{await navigator.clipboard.writeText(t);b.textContent='已複製'}catch(e){let r=document.createRange();r.selectNodeContents(b.nextElementSibling);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='請按 Ctrl+C 複製'}}document.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>document.getElementById('progress').textContent='完成 '+document.querySelectorAll('input:checked').length+' / 6 項'));</script></body></html>
+SELECT * FROM members;</pre
+        >
+        <p>
+          看到 id 為 1、name 為 Test User
+          即完成讀寫測試。這是獨立測試庫，不是正式專題資料庫。
+        </p>
+      </section>
+      <section>
+        <h2>06｜連不上怎麼辦？</h2>
+        <table>
+          <tr>
+            <th>問題</th>
+            <th>處理方式</th>
+          </tr>
+          <tr>
+            <td>Cannot connect</td>
+            <td>確認 MySQL 服務已啟動及 Port 正確。</td>
+          </tr>
+          <tr>
+            <td>Access denied</td>
+            <td>確認 root 帳號和密碼。</td>
+          </tr>
+          <tr>
+            <td>3306 被占用</td>
+            <td>確認是否已有 MySQL 服務，勿任意關閉其他程式。</td>
+          </tr>
+        </table>
+        <p>PowerShell 查詢服務：</p>
+        <button onclick="copyCode(this)">複製指令</button>
+        <pre>Get-Service *mysql*</pre>
+        <p>
+          狀態 Running 代表服務已啟動。若為 Stopped，可透過 Windows
+          服務管理介面啟動實際的 MySQL 服務。
+        </p>
+      </section>
+      <section id="check">
+        <h2>07｜安裝完成檢查表</h2>
+        <label><input type="checkbox" /> Server 8.4.13 LTS 已安裝</label
+        ><label><input type="checkbox" /> Workbench 26.7.0 已安裝</label
+        ><label><input type="checkbox" /> 已取消開機自動啟動</label
+        ><label><input type="checkbox" /> MySQL 服務為 Running</label
+        ><label><input type="checkbox" /> Test Connection 成功</label
+        ><label><input type="checkbox" /> SELECT VERSION() 執行成功</label>
+        <p id="progress">完成 0 / 6 項</p>
+        <p>
+          <b>以上完成即可。</b> 本階段不需安裝 Node.js
+          套件或設定專題資料庫帳號。
+        </p>
+      </section>
+      <footer>
+        團隊安裝指南 · 2026-12-04<br />參考：<a
+          href="https://dev.mysql.com/doc/refman/8.4/en/windows-installation.html"
+          >MySQL 8.4 Windows 官方文件</a
+        >
+        · <a href="https://dev.mysql.com/downloads/">官方下載</a>
+      </footer>
+    </main>
+    <script>
+      async function copyCode(b) {
+        let t = b.nextElementSibling.textContent;
+        try {
+          await navigator.clipboard.writeText(t);
+          b.textContent = "已複製";
+        } catch (e) {
+          let r = document.createRange();
+          r.selectNodeContents(b.nextElementSibling);
+          let s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          b.textContent = "請按 Ctrl+C 複製";
+        }
+      }
+      document
+        .querySelectorAll("input")
+        .forEach((i) =>
+          i.addEventListener(
+            "change",
+            () =>
+              (document.getElementById("progress").textContent =
+                "完成 " +
+                document.querySelectorAll("input:checked").length +
+                " / 6 項"),
+          ),
+        );
+    </script>
+  </body>
+</html>
