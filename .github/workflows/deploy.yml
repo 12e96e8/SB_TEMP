@@ -41,13 +41,22 @@ jobs:
       - name: Assemble GitHub Pages site
         shell: bash
         run: |
-          mkdir -p publish/SyncBoard_main_v01
-          mkdir -p publish/SyncBoard_v01
-          mkdir -p publish/SyncBoard_http_React_TS_v01
-          cp -R SyncBoard_main_v01/. publish/SyncBoard_main_v01/
-          cp -R SyncBoard_v01/. publish/SyncBoard_v01/
+          mkdir -p publish/docs publish/SyncBoard_http_React_TS_v01
+          cp index.html publish/
+          cp -R docs/previews publish/docs/
+          cp -R SyncBoard_main_v01 SyncBoard_v01 cf mysql_installation downloads publish/
           cp -R SyncBoard_http_React_TS_v01/dist/. publish/SyncBoard_http_React_TS_v01/
-          printf '%s\n' '<!doctype html><meta http-equiv="refresh" content="0; url=./SyncBoard_main_v01/">' > publish/index.html
+
+      - name: Check the published React entry and assets
+        shell: bash
+        run: |
+          base="/SB_TEMP/SyncBoard_http_React_TS_v01/"
+          cd publish/SyncBoard_http_React_TS_v01
+          grep -Fq "src=\"${base}assets/" index.html
+          grep -Fq "href=\"${base}assets/" index.html
+          for asset in $(grep -oE 'assets/[^"]+\.(js|css)' index.html); do
+            test -s "$asset"
+          done
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

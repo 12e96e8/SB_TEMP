@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SyncBoard｜互動原型與開發指南</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #152341;
+        background: #f7f9fc;
+        font:
+          16px/1.65 "Segoe UI",
+          "Microsoft JhengHei",
+          sans-serif;
+      }
+      main,
+      header,
+      footer {
+        width: min(1180px, 91%);
+        margin: auto;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 22px 0;
+      }
+      header {
+        border-bottom: 1px solid #dae1ee;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        letter-spacing: -0.65px;
+      }
+      .brand span {
+        background: #3157ea;
+        color: white;
+        width: 35px;
+        height: 35px;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px #3157ea25;
+      }
+      footer {
+        font-size: 14px;
+        color: #52617b;
+      }
+      .intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 40px 0 26px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(27px, 3vw, 40px);
+        letter-spacing: -0.6px;
+        line-height: 1.35;
+      }
+      .intro p {
+        color: #55637d;
+        margin-top: 8px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid #264cec;
+        outline-offset: 4px;
+      }
+      .invite {
+        font-size: 15px;
+        font-weight: bold;
+        color: #2449ce;
+        border: 1px solid #ced8fc;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: #fff;
+      }
+      .invite:hover {
+        background: #ebf0ff;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .card {
+        border: 1px solid #dbe3ee;
+        border-radius: 18px;
+        background: white;
+        box-shadow: 0 3px 8px #182b4d06;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .card:hover {
+        border-color: #8ba6f6;
+        box-shadow: 0 6px 18px #192b5512;
+      }
+      .cover {
+        background: var(--color);
+        padding: 18px 21px 0;
+        overflow: hidden;
+        aspect-ratio: 2.12;
+      }
+      img {
+        width: 100%;
+        border-radius: 7px 7px 0 0;
+        display: block;
+        box-shadow: 0 3px 16px #1b2a4e1f;
+      }
+      .info {
+        padding: 17px 20px 19px;
+      }
+      .category {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+        color: #4963ac;
+      }
+      .guide {
+        color: #12755c;
+      }
+      h2 {
+        font-size: 20px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 3px 0;
+      }
+      h2 span {
+        color: #375cec;
+      }
+      .info p {
+        color: #52617b;
+        font-size: 15px;
+      }
+      footer {
+        margin: 30px auto;
+        border-top: 1px solid #dae1ee;
+      }
+      @media (max-width: 970px) {
+        section {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        header {
+          padding: 15px 0;
+        }
+        .intro {
+          margin: 26px 0 18px;
+          gap: 12px;
+        }
+        .info {
+          padding: 13px 16px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b class="brand">
+        <span>S</span>
+        SyncBoard
+      </b>
+      <a href="downloads/SyncBoard-Demo.zip" download class="invite">下載展示包 ZIP　↓</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>互動原型與開發指南</h1>
+          <p>選擇下方的互動原型，或查看 Cloudflare Tunnel 與 MySQL 的 Windows 操作指南。</p>
+        </div>
+        <a class="invite" href="SyncBoard_v01/?invite=SYNC-DESIGN">試用團隊邀請　→</a>
+      </div>
+      <section aria-label="展示頁面">
+        <a class="card" href="SyncBoard_main_v01/">
+          <div class="cover" style="--color: #dfe8ff">
+            <img src="docs/previews/board.png" alt="" />
+          </div>
+          <div class="info">
+            <div class="category">01　/　互動原型</div>
+            <h2>
+              互動白板
+              <span aria-hidden="true">→</span>
+            </h2>
+            <p>拖曳便條紙，選取流程節點，試試右側的屬性面板。</p>
+          </div>
+        </a>
+        <a class="card" href="SyncBoard_v01/">
+          <div class="cover" style="--color: #d7efe7">
+            <img src="docs/previews/teams.png" alt="" />
+          </div>
+          <div class="info">
+            <div class="category">02　/　互動原型</div>
+            <h2>
+              多團隊工作區
+              <span aria-hidden="true">→</span>
+            </h2>
+            <p>按「登入 SyncBoard」體驗團隊切換、成員管理與白板建立。</p>
+          </div>
+        </a>
+        <a class="card" href="SyncBoard_v01/team.html">
+          <div class="cover" style="--color: #f7edc8">
+            <img src="docs/previews/layouts.png" alt="" />
+          </div>
+          <div class="info">
+            <div class="category">03　/　互動原型</div>
+            <h2>
+              團隊版型比較
+              <span aria-hidden="true">→</span>
+            </h2>
+            <p>並排試用不同的團隊選單，或一次瀏覽四種導覽方式。</p>
+          </div>
+        </a>
+        <a class="card" href="SyncBoard_http_React_TS_v01/">
+          <div class="cover" style="--color: #e9e4fa">
+            <img src="docs/previews/http.png" alt="" />
+          </div>
+          <div class="info">
+            <div class="category">04　/　互動原型</div>
+            <h2>
+              YouBike HTTP 測試器
+              <span aria-hidden="true">→</span>
+            </h2>
+            <p>連上網路後按「Execute step」，查看站點資料與 API 回應。</p>
+          </div>
+        </a>
+        <a class="card" href="cf/cloudflare-tunnel-updated.html">
+          <div class="cover" style="--color: #fae5d6">
+            <img src="docs/previews/tunnel.png" alt="" />
+          </div>
+          <div class="info">
+            <div class="category guide">05　/　開發指南</div>
+            <h2>
+              Cloudflare Tunnel
+              <span aria-hidden="true">→</span>
+            </h2>
+            <p>在 Windows 安裝工具，為本機網站建立臨時網址，再停止分享。</p>
+          </div>
+        </a>
+        <a class="card" href="mysql_installation/MySQL_Installation_Guide.html">
+          <div class="cover" style="--color: #dcecf8">
+            <img src="docs/previews/mysql.png" alt="" />
+          </div>
+          <div class="info">
+            <div class="category guide">06　/　開發指南</div>
+            <h2>
+              MySQL 安裝指南
+              <span aria-hidden="true">→</span>
+            </h2>
+            <p>設定 Server 和 Workbench，測試連線並逐項檢查安裝結果。</p>
+          </div>
+        </a>
+      </section>
+    </main>
+    <footer>
+      <span>團隊資料保存在目前的瀏覽器，登入與多人協作皆為模擬。</span>
+      <span>白板流程為操作示範，HTTP 測試器會送出實際請求。</span>
+    </footer>
+  </body>
+</html>
